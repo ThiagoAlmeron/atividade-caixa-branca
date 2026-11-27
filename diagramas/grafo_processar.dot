@@ -1,0 +1,51 @@
+// Grafo de fluxo de controle - processar(...) - código ORIGINAL (L25-L45)
+// N = 14, E = 20 (17 normais + 3 do catch), P = 1  ->  V(G) = 20 - 14 + 2 = 8
+// Arestas tracejadas = desvios excepcionais (NullPointerException) para o catch.
+digraph processar {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, nodesep=0.55, ranksep=0.4,
+         label="processar(precos, pagamento, vip, parcelas) — original\nN = 14   E = 20 (17 normais + 3 excepcionais)   P = 1   V(G) = 20 − 14 + 2 = 8"];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  n1  [label="1  (L25-27)\nentrada\nsubtotal = 0; try {", fillcolor="#E8F1FB"];
+
+  subgraph cluster_try {
+    label="bloco try (L27-L40)"; style="dashed"; color="#7A8CA5"; fontcolor="#4A5A70"; fontsize=11;
+    n2  [label="2  (L28)\ni = 0"];
+    n3  [label="3  (L28)\ni < precos.length ?", shape=diamond, fillcolor="#FFF4D6"];
+    n4  [label="4  (L29)\nprecos[i] >= 0 ?", shape=diamond, fillcolor="#FFF4D6"];
+    n5  [label="5  (L30)\nsubtotal += precos[i]"];
+    n6  [label="6  (L28)\ni++"];
+    n7  [label="7  (L33)\nvip ?", shape=diamond, fillcolor="#FFF4D6"];
+    n8  [label="8  (L33)\nsubtotal > 100 ?", shape=diamond, fillcolor="#FFF4D6"];
+    n9  [label="9  (L34)\nsubtotal = subtotal * 0.90"];
+    n10 [label="10  (L36)\ntotal = subtotal +\ncalcularAcrescimo(pagamento, subtotal, parcelas)"];
+    n11 [label="11  (L37)\ntotal >= 0 ?", shape=diamond, fillcolor="#FFF4D6"];
+    n12 [label="12  (L38-39)\nultimoTotal = total\naprovado = true"];
+  }
+
+  n13 [label="13  (L41-42)\ncatch (RuntimeException e)\n{ vazio }", fillcolor="#FDE2E1", color="#C0392B"];
+  n14 [label="14  (L44)\nreturn aprovado\n(saída)", fillcolor="#E8F1FB"];
+
+  n1  -> n2  [label=" e1"];
+  n2  -> n3  [label=" e2"];
+  n3  -> n4  [label=" e3: V"];
+  n3  -> n7  [label=" e4: F (fim do laço)"];
+  n4  -> n5  [label=" e5: V"];
+  n4  -> n6  [label=" e6: F"];
+  n5  -> n6  [label=" e7"];
+  n6  -> n3  [label=" e8 (volta)", constraint=false];
+  n7  -> n8  [label=" e9: V"];
+  n7  -> n10 [label=" e10: F"];
+  n8  -> n9  [label=" e11: V"];
+  n8  -> n10 [label=" e12: F"];
+  n9  -> n10 [label=" e13"];
+  n10 -> n11 [label=" e14"];
+  n11 -> n12 [label=" e15: V"];
+  n11 -> n14 [label=" e16: F"];
+  n12 -> n14 [label=" e17"];
+
+  n3  -> n13 [label=" e18: NPE\n(precos == null)", style=dashed, color="#C0392B", fontcolor="#C0392B"];
+  n10 -> n13 [label=" e19: NPE\n(pagamento == null\nno switch, nó 2 de\ncalcularAcrescimo)", style=dashed, color="#C0392B", fontcolor="#C0392B"];
+  n13 -> n14 [label=" e20", color="#C0392B", fontcolor="#C0392B"];
+}

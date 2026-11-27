@@ -1,0 +1,30 @@
+// Grafo de fluxo de controle - calcularAcrescimo(...) - código ORIGINAL (L6-L23)
+// N = 9, E = 11, P = 1  ->  V(G) = 11 - 9 + 2 = 4
+digraph calcularAcrescimo {
+  graph [rankdir=TB, fontname="Helvetica", labelloc=t, fontsize=16, nodesep=0.6, ranksep=0.45,
+         label="calcularAcrescimo(pagamento, subtotal, parcelas) — original\nN = 9   E = 11   P = 1   V(G) = 11 − 9 + 2 = 4"];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  n1 [label="1  (L6-7)\nentrada\nacrescimo = 0", fillcolor="#E8F1FB"];
+  n2 [label="2  (L8)\nswitch (pagamento)", shape=diamond, fillcolor="#FFF4D6"];
+  n3 [label="3  (L9-11)\ncase \"PIX\":\nacrescimo = 0; break"];
+  n4 [label="4  (L12-13)\ncase \"CREDITO\":\nparcelas > 1 ?", shape=diamond, fillcolor="#FFF4D6"];
+  n5 [label="5  (L14)\nacrescimo = subtotal * 0.08"];
+  n6 [label="6  (L16)\nacrescimo = subtotal * 0.03"];
+  n7 [label="7  (L18)\nbreak"];
+  n8 [label="8  (L19-20)\ndefault:\nacrescimo = 0"];
+  n9 [label="9  (L22)\nreturn acrescimo\n(saída)", fillcolor="#E8F1FB"];
+
+  n1 -> n2 [label=" e1"];
+  n2 -> n3 [label=" e2: \"PIX\""];
+  n2 -> n4 [label=" e3: \"CREDITO\""];
+  n2 -> n8 [label=" e4: default"];
+  n4 -> n5 [label=" e6: V"];
+  n4 -> n6 [label=" e7: F"];
+  n5 -> n7 [label=" e8"];
+  n6 -> n7 [label=" e9"];
+  n3 -> n9 [label=" e5: break"];
+  n7 -> n9 [label=" e10: break"];
+  n8 -> n9 [label=" e11"];
+}

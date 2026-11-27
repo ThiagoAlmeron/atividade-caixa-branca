@@ -1,0 +1,170 @@
+==================================================================
+SUÍTE REVISADA (revisado/pedidos/ProcessadorPedidos.java)
+Java 21.0.13.1 | Linux
+==================================================================
+
+[PASSOU] CR-A1 - calcularAcrescimo - caminho PIX
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (PIX, 100, 1)
+    esperado     : 0
+    observado    : 0
+
+[PASSOU] CR-A2 - calcularAcrescimo - caminho CREDITO parcelado
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (CREDITO, 100, 3)
+    esperado     : 8
+    observado    : 8
+
+[PASSOU] CR-A2L - calcularAcrescimo - caminho limite parcelas=2
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (CREDITO, 100, 2)
+    esperado     : 8
+    observado    : 8
+
+[PASSOU] CR-A3 - calcularAcrescimo - caminho CREDITO à vista
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (CREDITO, 100, 1)
+    esperado     : 3
+    observado    : 3
+
+[PASSOU] CR-A5 - calcularAcrescimo - caminho forma nula
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (null, 100, 1)
+    esperado     : exceção: IllegalArgumentException
+    observado    : exceção: IllegalArgumentException
+
+[PASSOU] CR-A6 - calcularAcrescimo - caminho subtotal negativo
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : (PIX, -1, 1)
+    esperado     : exceção: IllegalArgumentException
+    observado    : exceção: IllegalArgumentException
+
+[PASSOU] CR-A7 - FormaPagamento.de - caminho forma desconhecida
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ("BOLETO")
+    esperado     : exceção: IllegalArgumentException
+    observado    : exceção: IllegalArgumentException
+
+[PASSOU] CR-B2 - processar - caminho soma simples
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([50, 30], PIX, false, 1)
+    esperado     : aprovado total=80.00
+    observado    : aprovado total=80.00
+
+[PASSOU] CR-B4 - processar - caminho VIP, subtotal=100 (limite, sem desconto)
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([50, 50], PIX, true, 1)
+    esperado     : aprovado total=100.00
+    observado    : aprovado total=100.00
+
+[PASSOU] CR-B4L - processar - caminho VIP, subtotal=100.01 (limite, com desconto)
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100.01], PIX, true, 1)
+    esperado     : aprovado total=90.01
+    observado    : aprovado total=90.01
+
+[PASSOU] CR-B5 - processar - caminho VIP>100 + CREDITO 3x
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100, 50], CREDITO, true, 3)
+    esperado     : aprovado total=145.80
+    observado    : aprovado total=145.80
+
+[PASSOU] CR-B9 - processar - caminho CREDITO à vista
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([200], CREDITO, false, 1)
+    esperado     : aprovado total=206.00
+    observado    : aprovado total=206.00
+
+[PASSOU] CR-P12 - processar - caminho limite máximo de parcelas
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], CREDITO, false, 12)
+    esperado     : aprovado total=108.00
+    observado    : aprovado total=108.00
+
+[PASSOU] CR-P13 - processar - caminho acima do máximo de parcelas
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], CREDITO, false, 13)
+    esperado     : rejeitado: Número de parcelas deve estar entre 1 e 12: 13
+    observado    : rejeitado: Número de parcelas deve estar entre 1 e 12: 13
+
+[PASSOU] CR-NAN - processar - caminho preço NaN
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([NaN], PIX, false, 1)
+    esperado     : rejeitado: Preço inválido no item 0: NaN
+    observado    : rejeitado: Preço inválido no item 0: NaN
+
+[PASSOU] CR-INF - processar - caminho preço infinito
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([Infinity], PIX, false, 1)
+    esperado     : rejeitado: Preço inválido no item 0: Infinity
+    observado    : rejeitado: Preço inválido no item 0: Infinity
+
+[PASSOU] CR-MIN - processar - caminho forma em minúsculas é aceita
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], "pix", false, 1)
+    esperado     : aprovado total=100.00
+    observado    : aprovado total=100.00
+
+[PASSOU] RC01 - processar - caminho aprovado e depois precos null
+    pré-condição : mesma instância já aprovou um pedido
+    entrada      : 1ª: ([100], PIX); 2ª: (null, PIX)
+    esperado     : rejeitado: Pedido sem itens.
+    observado    : rejeitado: Pedido sem itens.
+
+[PASSOU] RC02 - processar - caminho aprovado e depois pagamento null
+    pré-condição : mesma instância já aprovou um pedido
+    entrada      : 1ª: ([100], PIX); 2ª: ([10], null)
+    esperado     : rejeitado: Forma de pagamento não informada.
+    observado    : rejeitado: Forma de pagamento não informada.
+
+[PASSOU] RC03 - processar - caminho forma desconhecida
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], "BOLETO", false, 1)
+    esperado     : rejeitado: Forma de pagamento desconhecida: BOLETO
+    observado    : rejeitado: Forma de pagamento desconhecida: BOLETO
+
+[PASSOU] RC04 - processar - caminho "credito" minúsculo cobra 3%
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], "credito", false, 1)
+    esperado     : aprovado total=103.00
+    observado    : aprovado total=103.00
+
+[PASSOU] RC05 - processar - caminho preço negativo
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([50, -10], PIX, false, 1)
+    esperado     : rejeitado: Preço inválido no item 1: -10.0
+    observado    : rejeitado: Preço inválido no item 1: -10.0
+
+[PASSOU] RC06 - processar - caminho parcelas = 0
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], CREDITO, false, 0)
+    esperado     : rejeitado: Número de parcelas deve estar entre 1 e 12: 0
+    observado    : rejeitado: Número de parcelas deve estar entre 1 e 12: 0
+
+[PASSOU] RC07 - processar - caminho pedido vazio
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([], PIX, false, 1)
+    esperado     : rejeitado: Pedido sem itens.
+    observado    : rejeitado: Pedido sem itens.
+
+[PASSOU] RC08 - processar - caminho precisão decimal
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([0.1, 0.2], PIX, false, 1)
+    esperado     : aprovado total=0.30
+    observado    : aprovado total=0.30
+
+[PASSOU] RC09 - processar - caminho PIX parcelado
+    pré-condição : sem estado (classe sem atributos mutáveis)
+    entrada      : ([100], PIX, false, 12)
+    esperado     : rejeitado: PIX não aceita parcelamento.
+    observado    : rejeitado: PIX não aceita parcelamento.
+
+[PASSOU] RC10 - processar (stub) - caminho falha inesperada não é escondida
+    pré-condição : instância com stub
+    entrada      : ([10], PIX, false, 1); stub lança IllegalStateException
+    esperado     : exceção: IllegalStateException
+    observado    : exceção: IllegalStateException
+
+------------------------------------------------------------------
+SUÍTE REVISADA (revisado/pedidos/ProcessadorPedidos.java): 27 casos | 27 passaram | 0 falharam
+------------------------------------------------------------------
